@@ -1,0 +1,5 @@
+customtkinter
+google-generativeai
+pillow
+opencv-python
+requests

@@ -1,0 +1,114 @@
+{
+  "normal_pembe": {
+    "baslik": "Sağlıklı / Açık Pembe Dil",
+    "sebepler": [
+      "Düzenli ağız hijyeni",
+      "Yeterli su ve dengeli beslenme"
+    ],
+    "belirtiler": [
+      "Belirgin bir hastalık belirtisi görünmüyor (normal görünüm)."
+    ]
+  },
+  "beyaz": {
+    "baslik": "Beyaz Dil",
+    "sebepler": [
+      "Ağzın içinin yeterince temizlenmemesi",
+      "Susuzluk (dehidratasyon)",
+      "Alkol ve sigara kullanımı",
+      "Ağızdan nefes alma",
+      "Düşük lifli beslenme",
+      "Hafif tahriş veya ateş sonrası kuruluk",
+      "Uzun süreli antibiyotik kullanımı"
+    ],
+    "belirtiler": [
+      "Ağız pamukçuğu (mantar) belirtisi olabilir",
+      "Coğrafik dil olabilir",
+      "Lökoplaki veya oral liken planus belirtisi olabilir",
+      "Çok nadir durumlarda ağız/dil kanseri belirtisi olabilir (uzun sürerse doktora danışılmalıdır)",
+      "Nadiren enfeksiyon veya bağışıklık sistemi hassasiyeti belirtisi olabilir"
+    ]
+  },
+  "sari": {
+    "baslik": "Sarı Dil",
+    "sebepler": [
+      "Kötü ağız hijyeni",
+      "Sigara kullanımı",
+      "Dil yüzeyinde bakteri birikimi",
+      "Bazı yiyecekler ve gargara içerikleri"
+    ],
+    "belirtiler": [
+      "Gastrit (mide hassasiyeti) belirtisi olabilir",
+      "Sedef hastalığı belirtisi olabilir",
+      "Otoimmün hassasiyet belirtisi olabilir",
+      "Nadiren sarılık veya karaciğer/böbrek hassasiyeti belirtisi olabilir"
+    ]
+  },
+  "turuncu": {
+    "baslik": "Turuncu Dil",
+    "sebepler": [
+      "Kötü ağız hijyeni",
+      "Bakteri ve maya artışı",
+      "Antibiyotik kullanımı",
+      "Vitamin eksikliği",
+      "Çevresel küf veya alerjiler"
+    ],
+    "belirtiler": [
+      "Pamukçuk belirtisi olabilir",
+      "Asit reflü belirtisi olabilir",
+      "Alerjik reaksiyon belirtisi olabilir"
+    ]
+  },
+  "siyah_tuylu": {
+    "baslik": "Siyah Tüylü Dil",
+    "sebepler": [
+      "Antibiyotikler ve bazı ilaçlar",
+      "Hijyene dikkat edilmemesi",
+      "Ağız kuruluğu",
+      "Yumuşak yiyeceklerle beslenmek",
+      "Gargara tahrişi",
+      "Tütün, yoğun kahve, siyah çay veya düzenli alkol tüketimi"
+    ],
+    "belirtiler": [
+      "Geçici papilla uzaması ve bakteri birikimi olabilir",
+      "Düşük bağışıklık belirtisi olabilir"
+    ]
+  },
+  "kirmizi_cilek": {
+    "baslik": "Kırmızı (Çilek) Dil",
+    "sebepler": [
+      "Vitamin B12 eksikliği",
+      "Gıda veya ilaç alerjileri"
+    ],
+    "belirtiler": [
+      "Kızıl hastalığı belirtisi olabilir",
+      "Kawasaki hastalığı belirtisi olabilir",
+      "Nadir enfeksiyon veya toksik şok sendromu (TSS) belirtisi olabilir (ateş varsa doktora başvurulmalıdır)"
+    ]
+  },
+  "mor": {
+    "baslik": "Mor Dil",
+    "sebepler": [
+      "Soğuk ortam veya geçici dolaşım yavaşlaması",
+      "Yorgunluk"
+    ],
+    "belirtiler": [
+      "Dolaşım bozukluğu belirtisi olabilir",
+      "Bazı kalp rahatsızlıkları belirtisi olabilir",
+      "Kawasaki hastalığı belirtisi olabilir"
+    ]
+  },
+  "yesil": {
+    "baslik": "Yeşil Dil",
+    "sebepler": [
+      "Bakteri birikimi",
+      "Kötü ağız hijyeni",
+      "Sigara kullanımı",
+      "Bazı ilaçlar",
+      "Ağız kuruluğu"
+    ],
+    "belirtiler": [
+      "Yüzeysel bakteri veya mantar çoğalması belirtisi olabilir",
+      "Ağız veya üst solunum yolu hassasiyeti belirtisi olabilir"
+    ]
+  }
+}
