@@ -13,7 +13,7 @@ import cv2
 import customtkinter as ctk
 import google.generativeai as genai
 import requests
-from PIL import Image
+from PIL import Image, ImageTk
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -35,7 +35,7 @@ load_env(os.path.join(BASE_DIR, ".env"))
 OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY", "")
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 OPENROUTER_MODEL = "meta/muse-ember-1.1:free"
-GEMINI_MODEL = "gemini-3.5-flash-lite"
+GEMINI_MODEL = "gemini-3.1-flash-lite"
 
 if GEMINI_API_KEY:
     genai.configure(api_key=GEMINI_API_KEY)
@@ -45,9 +45,13 @@ with open(os.path.join(BASE_DIR, "rules.json"), "r", encoding="utf-8") as f:
 
 COLOR_KEYS = ", ".join(RULES.keys())
 
-# Token tasarrufu icin kisa prompt; ayrintili listeler lokal rules.json'dan cekilir.
 COMPACT_PROMPT = (
     f"Dil fotosunu incele. Korkutucu kesin tani koyma; sadece yumusak olasilik yaz.\n"
+    f"Şu öncelik hiyerarşisine göre incele ve en baskın durumu seç:\n"
+    f"1. Kalite/netlik sorunu veya renk kalıntısı varsa: 'belirsiz_dusuk_kaliteli_goruntu'\n"
+    f"2. Yapısal anomali varsa: cografik_harita_desenli, catlak_yarikli, kenari_dis_izli, aftli_yarali, kabarcikli_sivilceli, sis_buyumus, orta_hat_cizgili_veya_oluklu, tek_tarafli_renk_veya_leke\n"
+    f"3. Doku/renk kombinasyonu varsa: siyah_tuylu, kirmizi_cilek, kirmizi_duz_parlak, beyaz_ag_desenli, benekli_noktali_kirmizi_beyaz, kenar_kirmizi_orta_beyaz, koyu_mor_siyah_leke_pigmentli\n"
+    f"4. Yüzey kaplaması/renk varsa: kalin_kapli_agir_gorunumlu, ince_kuru_catlak_yuzeyli, beyaz_tabakali, sari_tabakali, turuncu, kahverengi, mor_mavimsi, yesil, gri_kurşuni, soluk_pembe, normal_pembe\n"
     f"Sadece tek JSON dondur:\n"
     f'{{"net":true/false,"renk":"{COLOR_KEYS} veya belirsiz","gozlem":"tek kisa cumle"}}\n'
     f"Dil yoksa veya bulaniksa net=false yap."
@@ -158,9 +162,16 @@ def analiz_et_pil(img_pil, secim):
 
     if secim == "Gemini 3.5 Flash Lite":
         try:
-            return format_result(analiz_gemini(small_img), "Gemini 3.5 Flash Lite")
+            return format_result(genai.GenerativeModel("gemini-3.5-flash-lite").generate_content([COMPACT_PROMPT, small_img], generation_config={"max_output_tokens": 160, "temperature": 0.2}).text, "Gemini 3.5 Flash Lite")
         except Exception as e:
-            err = f"Hata oluştu (Gemini 3.5 Flash Lite): {e}"
+            err = f"Hata oluştu (Gemini 3.5): {e}"
+            return err, err
+
+    if secim == "Gemini 3.1 Flash Lite":
+        try:
+            return format_result(genai.GenerativeModel("gemini-3.1-flash-lite").generate_content([COMPACT_PROMPT, small_img], generation_config={"max_output_tokens": 160, "temperature": 0.2}).text, "Gemini 3.1 Flash Lite")
+        except Exception as e:
+            err = f"Hata oluştu (Gemini 3.1): {e}"
             return err, err
 
     if secim == "Muse Ember 1.1 (OpenRouter)":
@@ -170,11 +181,13 @@ def analiz_et_pil(img_pil, secim):
             err = f"Hata oluştu (Muse Ember 1.1): {e}"
             return err, err
 
+    # Otomatik mod (Önce 3.5, sonra 3.1, sonra OpenRouter)
     hatalar = []
-    try:
-        return format_result(analiz_gemini(small_img), "Gemini 3.5 Flash Lite")
-    except Exception as e:
-        hatalar.append(f"Gemini 3.5 Flash Lite: {e}")
+    for model_name in ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]:
+        try:
+            return format_result(genai.GenerativeModel(model_name).generate_content([COMPACT_PROMPT, small_img], generation_config={"max_output_tokens": 160, "temperature": 0.2}).text, f"{model_name}")
+        except Exception as e:
+            hatalar.append(f"{model_name}: {e}")
 
     try:
         return format_result(analiz_openrouter(small_img), "Muse Ember 1.1 - Yedek")
@@ -188,53 +201,116 @@ def analiz_et_pil(img_pil, secim):
 class App(ctk.CTk):
     def __init__(self):
         super().__init__()
+        ctk.set_appearance_mode("Dark")
         self.title("Dil Sağlığı Asistanı")
-        self.geometry("660x740")
+        self.geometry("760x780")
+        self.resizable(False, False)
 
-        self.label = ctk.CTkLabel(
-            self,
-            text="Kameradan veya Dosyadan Dilinizi Analiz Edin\n(Sadece genel bilgilendirme — kesin tanı değildir)",
-            font=("Arial", 16),
+        self.models_list = [
+            "Gemini 3.5 Flash Lite",
+            "Gemini 3.1 Flash Lite",
+            "Otomatik (Gemini -> Muse)",
+            "Muse Ember 1.1 (OpenRouter)",
+        ]
+        self.model_index = 0
+        self.model_var = ctk.StringVar(value=self.models_list[0])
+
+        # Ana layout: Ust kisim (Kamera alani + Sag butonlar), Alt kisim (Sekmeler)
+        top_frame = ctk.CTkFrame(self, fg_color="transparent")
+        top_frame.pack(fill="x", padx=20, pady=(15, 10))
+
+        # Sol taraf: Kamera onizleme kutusu (260x220)
+        self.cam_frame = ctk.CTkFrame(top_frame, width=260, height=220, fg_color="#2b2b2b", corner_radius=12)
+        self.cam_frame.pack(side="left", padx=(0, 15))
+        self.cam_frame.pack_propagate(False)
+
+        self.cam_label = ctk.CTkLabel(self.cam_frame, text="KAMERA", font=("Arial", 20, "bold"), text_color="#d0d0d0")
+        self.cam_label.pack(expand=True, fill="both")
+
+        # Kirmizi cekim tusu (Beyaz kare emoji icinde: ⏹)
+        self.btn_capture = ctk.CTkButton(
+            self.cam_frame,
+            text="⏹",
+            font=("Arial", 22),
+            fg_color="#ff3b30",
+            hover_color="#e02a20",
+            text_color="white",
+            width=50,
+            height=50,
+            corner_radius=25,
+            command=self.fotograf_cek_tetikle
         )
-        self.label.pack(pady=(18, 8))
+        self.btn_capture.place(relx=0.5, rely=0.82, anchor="center")
 
-        self.model_var = ctk.StringVar(value="Gemini 3.5 Flash Lite")
-        self.model_menu = ctk.CTkOptionMenu(
-            self,
-            values=[
-                "Gemini 3.5 Flash Lite",
-                "Otomatik (Gemini -> Muse)",
-                "Muse Ember 1.1 (OpenRouter)",
-            ],
-            variable=self.model_var,
-            width=260,
+        # Sag taraf: Butonlar ve model bilgisi
+        right_panel = ctk.CTkFrame(top_frame, fg_color="transparent")
+        right_panel.pack(side="left", fill="both", expand=True)
+
+        self.btn_cam_on = ctk.CTkButton(
+            right_panel,
+            text="Kamera",
+            font=("Arial", 16, "bold"),
+            fg_color="#3a3a3a",
+            hover_color="#4a4a4a",
+            text_color="white",
+            height=60,
+            corner_radius=10,
+            command=self.kamera_ac_kapat
         )
-        self.model_menu.pack(pady=(0, 10))
-
-        self.tabs = ctk.CTkTabview(self, width=580, height=430)
-        self.tabs.pack(pady=10, padx=20, fill="both", expand=True)
-
-        tab_sebepler = self.tabs.add("Sebepler")
-        tab_belirtiler = self.tabs.add("Hastalık Belirtileri")
-
-        self.sebepler_box = ctk.CTkTextbox(tab_sebepler, wrap="word", font=("Arial", 13))
-        self.sebepler_box.pack(fill="both", expand=True, padx=8, pady=8)
-
-        self.belirtiler_box = ctk.CTkTextbox(tab_belirtiler, wrap="word", font=("Arial", 13))
-        self.belirtiler_box.pack(fill="both", expand=True, padx=8, pady=8)
-
-        btn_frame = ctk.CTkFrame(self, fg_color="transparent")
-        btn_frame.pack(pady=14)
-
-        self.btn_cam = ctk.CTkButton(
-            btn_frame, text="Kameradan Çek", command=self.kameradan_cek
-        )
-        self.btn_cam.pack(side="left", padx=10)
+        self.btn_cam_on.pack(fill="x", pady=(10, 15))
 
         self.btn_file = ctk.CTkButton(
-            btn_frame, text="Dosyadan Seç", command=self.dosyadan_sec
+            right_panel,
+            text="Fotoğraf Seç",
+            font=("Arial", 16, "bold"),
+            fg_color="#3a3a3a",
+            hover_color="#4a4a4a",
+            text_color="white",
+            height=60,
+            corner_radius=10,
+            command=self.dosyadan_sec
         )
-        self.btn_file.pack(side="left", padx=10)
+        self.btn_file.pack(fill="x", pady=(0, 10))
+
+        self.model_info_label = ctk.CTkLabel(
+            right_panel,
+            text=f"Model: {self.model_var.get()}\n[F2 ile Değiştir]",
+            font=("Arial", 12),
+            text_color="#888888",
+            justify="center"
+        )
+        self.model_info_label.pack(pady=(5, 0))
+
+        # Alt kisim: Sekmeler (Sebepler ve Hastalık Belirtileri yan yana)
+        tabs_frame = ctk.CTkFrame(self, fg_color="transparent")
+        tabs_frame.pack(fill="both", expand=True, padx=20, pady=(0, 20))
+
+        self.tabs = ctk.CTkTabview(tabs_frame, width=720, height=440)
+        self.tabs.pack(fill="both", expand=True)
+
+        tab_sebepler = self.tabs.add("SEBEPLER")
+        tab_belirtiler = self.tabs.add("Hastalık Belirtileri")
+
+        self.sebepler_box = ctk.CTkTextbox(tab_sebepler, wrap="word", font=("Arial", 13), fg_color="#1e1e1e", text_color="#ffffff")
+        self.sebepler_box.pack(fill="both", expand=True, padx=5, pady=5)
+
+        self.belirtiler_box = ctk.CTkTextbox(tab_belirtiler, wrap="word", font=("Arial", 13), fg_color="#1e1e1e", text_color="#ffffff")
+        self.belirtiler_box.pack(fill="both", expand=True, padx=5, pady=5)
+
+        # Klavye kisayolu: F2 ile model degistirme
+        self.bind("<F2>", self.model_degistir_f2)
+
+        # Kamera akis degiskenleri
+        self.cap = None
+        self.is_camera_active = False
+        self.camera_thread = None
+        self.current_frame = None
+
+    def model_degistir_f2(self, event=None):
+        self.model_index = (self.model_index + 1) % len(self.models_list)
+        yeni_model = self.models_list[self.model_index]
+        self.model_var.set(yeni_model)
+        self.model_info_label.configure(text=f"Model: {yeni_model}\n[F2 ile Değiştir]")
 
     def _set_tabs_text(self, sebepler_text, belirtiler_text):
         self.sebepler_box.delete("1.0", "end")
@@ -243,8 +319,8 @@ class App(ctk.CTk):
         self.belirtiler_box.insert("1.0", belirtiler_text)
 
     def _analiz_baslat(self, img_pil):
-        self.btn_cam.configure(state="disabled")
-        self.btn_file.configure(state="disabled")
+        if self.is_camera_active:
+            self.kamera_kapat()
         self._set_tabs_text("Analiz ediliyor...", "Analiz ediliyor...")
         secim = self.model_var.get()
 
@@ -256,48 +332,79 @@ class App(ctk.CTk):
 
     def _analiz_bitti(self, sebepler, belirtiler):
         self._set_tabs_text(sebepler, belirtiler)
-        self.btn_cam.configure(state="normal")
-        self.btn_file.configure(state="normal")
 
-    def kameradan_cek(self):
-        self._set_tabs_text(
-            "Kamera hazırlanıyor... (SPACE/ENTER: Çek, ESC: İptal)",
-            "Kamera hazırlanıyor...",
-        )
-        self.update()
+    def kamera_ac_kapat(self):
+        if self.is_camera_active:
+            self.kamera_kapat()
+        else:
+            self.kamera_ac()
 
-        cap = cv2.VideoCapture(0)
-        if not cap.isOpened():
+    def kamera_ac(self):
+        self.cap = cv2.VideoCapture(0)
+        if not self.cap.isOpened():
+            self.cap = None
             self._set_tabs_text("Kamera bulunamadı!", "Kamera bulunamadı!")
             return
 
-        win_name = "Fotograf Cek (SPACE/ENTER: Cek, ESC: Iptal)"
-        cv2.namedWindow(win_name)
-        frame = None
+        self.is_camera_active = True
+        self.btn_cam_on.configure(text="Kamerayı Kapat", fg_color="#a83232", hover_color="#822525")
+        # NOT: cam_label'i pack_forget ile gizlemiyoruz; onizleme ayni label'in icinde gosterilir.
+        self.cam_label.configure(text="")
 
-        while True:
-            ret, current = cap.read()
-            if not ret:
-                break
-            cv2.imshow(win_name, current)
-            key = cv2.waitKey(1) & 0xFF
-            if key in (32, 13):
-                frame = current
-                break
-            if key == 27:
-                break
+        cap = self.cap  # thread kendi referansini kullansin (kapatinca None olabilir)
 
-        cap.release()
-        cv2.destroyAllWindows()
+        def update_frame():
+            import time
+            while self.is_camera_active and cap.isOpened():
+                ret, frame = cap.read()
+                if not ret:
+                    time.sleep(0.03)
+                    continue
+                self.current_frame = frame.copy()
+                rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+                img_pil = Image.fromarray(rgb).resize((260, 220))
 
-        if frame is None:
-            self._set_tabs_text("Çekim iptal edildi.", "Çekim iptal edildi.")
+                def update_ui(pil=img_pil):
+                    # CTkImage ana (UI) thread'de olusturulmali
+                    if not self.is_camera_active:
+                        return
+                    img = ctk.CTkImage(light_image=pil, dark_image=pil, size=(260, 220))
+                    self.cam_label.configure(image=img, text="")
+                    self.cam_label.image = img
+                    self.btn_capture.lift()
+
+                try:
+                    self.after(0, update_ui)
+                except Exception:
+                    break
+                time.sleep(0.04)
+
+        self.camera_thread = threading.Thread(target=update_frame, daemon=True)
+        self.camera_thread.start()
+
+    def kamera_kapat(self):
+        self.is_camera_active = False
+        if self.camera_thread and self.camera_thread.is_alive():
+            self.camera_thread.join(timeout=0.5)
+        if self.cap:
+            self.cap.release()
+            self.cap = None
+        self.btn_cam_on.configure(text="Kamera", fg_color="#3a3a3a", hover_color="#4a4a4a")
+        self.cam_label.configure(image=None, text="KAMERA", font=("Arial", 20, "bold"))
+        self.cam_label.image = None
+
+    def fotograf_cek_tetikle(self):
+        if not self.is_camera_active or self.current_frame is None:
+            self._set_tabs_text("Önce kamerayı açın ve canlı görüntü alın.", "Önce kamerayı açın ve canlı görüntü alın.")
             return
 
-        img_pil = Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
+        frame_rgb = cv2.cvtColor(self.current_frame, cv2.COLOR_BGR2RGB)
+        img_pil = Image.fromarray(frame_rgb)
         self._analiz_baslat(img_pil)
 
     def dosyadan_sec(self):
+        if self.is_camera_active:
+            self.kamera_kapat()
         file_path = filedialog.askopenfilename(
             filetypes=[("Görseller", "*.png *.jpg *.jpeg *.webp *.bmp")]
         )
