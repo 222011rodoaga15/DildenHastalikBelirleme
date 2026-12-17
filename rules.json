@@ -2,113 +2,262 @@
   "normal_pembe": {
     "baslik": "Sağlıklı / Açık Pembe Dil",
     "sebepler": [
-      "Düzenli ağız hijyeni",
-      "Yeterli su ve dengeli beslenme"
+      "Düzenli ağız ve dil hijyeni",
+      "Yeterli su tüketimi ve dengeli beslenme",
+      "İdeal nem oranı"
     ],
     "belirtiler": [
       "Belirgin bir hastalık belirtisi görünmüyor (normal görünüm)."
     ]
   },
-  "beyaz": {
-    "baslik": "Beyaz Dil",
+  "soluk_pembe": {
+    "baslik": "Soluk / Kansız Görünümlü Pembe Dil",
     "sebepler": [
-      "Ağzın içinin yeterince temizlenmemesi",
-      "Susuzluk (dehidratasyon)",
-      "Alkol ve sigara kullanımı",
-      "Ağızdan nefes alma",
-      "Düşük lifli beslenme",
-      "Hafif tahriş veya ateş sonrası kuruluk",
-      "Uzun süreli antibiyotik kullanımı"
+      "Demir, folat veya B12 vitamini eksikliği",
+      "Yetersiz beslenme",
+      "Yoğun yorgunluk veya düşük tansiyon"
     ],
     "belirtiler": [
-      "Ağız pamukçuğu (mantar) belirtisi olabilir",
-      "Coğrafik dil olabilir",
-      "Lökoplaki veya oral liken planus belirtisi olabilir",
-      "Çok nadir durumlarda ağız/dil kanseri belirtisi olabilir (uzun sürerse doktora danışılmalıdır)",
-      "Nadiren enfeksiyon veya bağışıklık sistemi hassasiyeti belirtisi olabilir"
+      "Anemi (kansızlık) belirtisi olabilir",
+      "Dolaşım zayıflığı veya genel halsizlik belirtisi olabilir"
     ]
   },
-  "sari": {
-    "baslik": "Sarı Dil",
+  "beyaz_tabakali": {
+    "baslik": "Beyaz Tabakalı (Paslı) Dil",
     "sebepler": [
-      "Kötü ağız hijyeni",
-      "Sigara kullanımı",
-      "Dil yüzeyinde bakteri birikimi",
-      "Bazı yiyecekler ve gargara içerikleri"
+      "Ağız ve dil temizliğinin yetersiz yapılması",
+      "Susuzluk (dehidratasyon) ve ağız kuruluğu",
+      "Ağızdan nefes alma (uykuda horlama vb.)",
+      "Alkol ve sigara kullanımı",
+      "Düşük lifli, yumuşak ağırlıklı beslenme",
+      "Uzun süreli antibiyotik veya kortizonlu sprey kullanımı"
     ],
     "belirtiler": [
-      "Gastrit (mide hassasiyeti) belirtisi olabilir",
-      "Sedef hastalığı belirtisi olabilir",
-      "Otoimmün hassasiyet belirtisi olabilir",
-      "Nadiren sarılık veya karaciğer/böbrek hassasiyeti belirtisi olabilir"
+      "Oral kandidiyazis (ağız pamukçuğu / mantar) belirtisi olabilir",
+      "Lökoplaki (özellikle silinmeyen beyaz plaklar varsa) belirtisi olabilir",
+      "Oral liken planus belirtisi olabilir",
+      "Uzun süre geçmeyen ve sertleşen beyaz plaklar ağız içi doku değişimi (doktor kontrolü gerektirir) belirtisi olabilir"
+    ]
+  },
+  "beyaz_ag_desenli": {
+    "baslik": "Beyaz Ağ / Dantel Desenli Dil",
+    "sebepler": [
+      "Bağışıklık sistemi hassasiyeti",
+      "Stres ve ağız içi kronik tahriş",
+      "Bazı ilaçlara veya diş macunu/dolgu maddelerine reaksiyon"
+    ],
+    "belirtiler": [
+      "Oral liken planus (Wickham çizgileri) belirtisi olabilir",
+      "Otoimmün mukozal hassasiyet belirtisi olabilir"
+    ]
+  },
+  "sari_tabakali": {
+    "baslik": "Sarı Tabakalı Dil",
+    "sebepler": [
+      "Kötü ağız hijyeni ve papilla aralarında bakteri birikimi",
+      "Sigara ve tütün ürünleri kullanımı",
+      "Kahve, çay, zerdeçal gibi boyayıcı gıdalar",
+      "Oksitleyici içerikli gargaralar"
+    ],
+    "belirtiler": [
+      "Gastrit veya mide reflüsü belirtisi olabilir",
+      "Ağız kuruluğu ve yüzeysel bakteri artışı belirtisi olabilir",
+      "Nadiren sarılık, karaciğer veya safra kesesi hassasiyeti belirtisi olabilir"
     ]
   },
   "turuncu": {
     "baslik": "Turuncu Dil",
     "sebepler": [
       "Kötü ağız hijyeni",
-      "Bakteri ve maya artışı",
+      "Bakteri ve maya dengesizliği",
       "Antibiyotik kullanımı",
-      "Vitamin eksikliği",
-      "Çevresel küf veya alerjiler"
+      "Beta-karoten veya yapay gıda boyası içeren besinler",
+      "Vitamin eksikliği veya çevresel alerjiler"
     ],
     "belirtiler": [
-      "Pamukçuk belirtisi olabilir",
+      "Yüzeysel mantar veya bakteri çoğalması belirtisi olabilir",
       "Asit reflü belirtisi olabilir",
       "Alerjik reaksiyon belirtisi olabilir"
     ]
   },
-  "siyah_tuylu": {
-    "baslik": "Siyah Tüylü Dil",
+  "kahverengi": {
+    "baslik": "Kahverengi Dil",
     "sebepler": [
-      "Antibiyotikler ve bazı ilaçlar",
-      "Hijyene dikkat edilmemesi",
-      "Ağız kuruluğu",
-      "Yumuşak yiyeceklerle beslenmek",
-      "Gargara tahrişi",
-      "Tütün, yoğun kahve, siyah çay veya düzenli alkol tüketimi"
+      "Yoğun kahve, siyah çay ve tütün tüketimi",
+      "Yetersiz dil fırçalama alışkanlığı",
+      "Bizmut içeren mide ilaçları veya bazı antibiyotikler",
+      "Ağız kuruluğu"
     ],
     "belirtiler": [
-      "Geçici papilla uzaması ve bakteri birikimi olabilir",
-      "Düşük bağışıklık belirtisi olabilir"
+      "Papillaların uzaması ve pigment tutması (zararsız renklenme) olabilir",
+      "Ağız florası dengesizliği belirtisi olabilir"
+    ]
+  },
+  "siyah_tuylu": {
+    "baslik": "Siyah Tüylü (Kıllı) Dil",
+    "sebepler": [
+      "Antibiyotikler ve bizmut bazlı ilaçlar",
+      "Yetersiz ağız hijyeni",
+      "Şiddetli ağız kuruluğu",
+      "Sürekli yumuşak/püre gıdalarla beslenme (mekanik sürtünme eksikliği)",
+      "Yoğun tütün, kahve, siyah çay ve alkol kullanımı"
+    ],
+    "belirtiler": [
+      "Filiform papillaların aşırı uzaması ve bakteri/mantar birikimi (Lingua villosa nigra) olabilir",
+      "Düşük bağışıklık veya radyoterapi/ilaç yan etkisi belirtisi olabilir"
     ]
   },
   "kirmizi_cilek": {
-    "baslik": "Kırmızı (Çilek) Dil",
+    "baslik": "Parlak Kırmızı (Çilek Görünümlü) Dil",
     "sebepler": [
-      "Vitamin B12 eksikliği",
-      "Gıda veya ilaç alerjileri"
+      "B12 vitamini, folik asit veya demir eksikliği",
+      "Gıda, ilaç veya diş macunu alerjileri",
+      "Aşırı baharatlı veya asitli gıdalara bağlı tahriş"
     ],
     "belirtiler": [
       "Kızıl hastalığı belirtisi olabilir",
-      "Kawasaki hastalığı belirtisi olabilir",
-      "Nadir enfeksiyon veya toksik şok sendromu (TSS) belirtisi olabilir (ateş varsa doktora başvurulmalıdır)"
+      "Kawasaki hastalığı (özellikle çocuklarda ve ateşle birlikteyse) belirtisi olabilir",
+      "Toksik şok sendromu (TSS) belirtisi olabilir (yüksek ateş varsa acil doktora başvurulmalıdır)"
     ]
   },
-  "mor": {
-    "baslik": "Mor Dil",
+  "kirmizi_duz_parlak": {
+    "baslik": "Kırmızı ve Pürüzsüz (Kel / Cilalı) Dil",
     "sebepler": [
-      "Soğuk ortam veya geçici dolaşım yavaşlaması",
-      "Yorgunluk"
+      "Ciddi B12, demir, folat, çinko veya niasin eksikliği",
+      "Çölyak hastalığı veya emilim bozuklukları",
+      "Kuru ağız ve protez tahrişi"
     ],
     "belirtiler": [
-      "Dolaşım bozukluğu belirtisi olabilir",
-      "Bazı kalp rahatsızlıkları belirtisi olabilir",
+      "Atrofik glossit (dil papillalarının silinmesi) belirtisi olabilir",
+      "Vitamin ve mineral emilim bozukluğu belirtisi olabilir"
+    ]
+  },
+  "mor_mavimsi": {
+    "baslik": "Mor / Mavimsi (Siyanotik) Dil",
+    "sebepler": [
+      "Soğuk ortama maruz kalma",
+      "Aşırı yorgunluk veya geçici dolaşım yavaşlaması",
+      "Yüksek rakım (oksijen düşüklüğü)"
+    ],
+    "belirtiler": [
+      "Kan dolaşımı bozukluğu veya oksijenlenme yetersizliği (siyanoz) belirtisi olabilir",
+      "Kalp veya akciğer kaynaklı dolaşım hassasiyeti belirtisi olabilir",
       "Kawasaki hastalığı belirtisi olabilir"
     ]
   },
   "yesil": {
     "baslik": "Yeşil Dil",
     "sebepler": [
-      "Bakteri birikimi",
+      "Bakteri ve mantar birikimi",
       "Kötü ağız hijyeni",
       "Sigara kullanımı",
-      "Bazı ilaçlar",
+      "Bazı antibiyotikler ve takviyeler",
       "Ağız kuruluğu"
     ],
     "belirtiler": [
       "Yüzeysel bakteri veya mantar çoğalması belirtisi olabilir",
-      "Ağız veya üst solunum yolu hassasiyeti belirtisi olabilir"
+      "Ağız veya üst solunum yolu enfeksiyonu hassasiyeti belirtisi olabilir"
+    ]
+  },
+  "gri_kurşuni": {
+    "baslik": "Gri / Kurşuni Tonlu Dil",
+    "sebepler": [
+      "Demir eksikliği ve kronik yorgunluk",
+      "Yoğun sigara kullanımı",
+      "Bazı sindirim sistemi ilaçları ve antibiyotikler"
+    ],
+    "belirtiler": [
+      "Egzama veya lökoplaki başlangıcı belirtisi olabilir",
+      "Sindirim sistemi hassasiyeti veya kansızlık belirtisi olabilir"
+    ]
+  },
+  "cografik_harita_desenli": {
+    "baslik": "Coğrafik (Harita Desenli) Dil",
+    "sebepler": [
+      "Genetik yatkınlık",
+      "Yoğun stres ve uykusuzluk",
+      "Hormonal dalgalanmalar",
+      "Acı, ekşi, çok sıcak veya asitli yiyeceklere hassasiyet"
+    ],
+    "belirtiler": [
+      "Benign migratuar glossit (zararsız, yer değiştiren harita benzeri kırmızı-beyaz yamalar) olabilir",
+      "Sedef hastalığı (psöriazis) ile ilişkili mukozal hassasiyet belirtisi olabilir"
+    ]
+  },
+  "catlak_yarikli": {
+    "baslik": "Çatlak / Yarıklı (Fissürlü) Dil",
+    "sebepler": [
+      "Genetik ve yapısal özellik",
+      "Yaş ilerlemesi",
+      "Kronik susuzluk ve ağız kuruluğu",
+      "Vitamin eksiklikleri"
+    ],
+    "belirtiler": [
+      "Fissürlü dil (genellikle zararsız yapısal oluklar; yarıklarda yemek artığı birikirse iltihaplanma yapabilir) olabilir",
+      "Coğrafik dil veya Sjögren sendromu (ağız kuruluğu) ile birlikte görülebilir"
+    ]
+  },
+  "kenari_dis_izli": {
+    "baslik": "Kenarları Diş İzli (Dalgalı / Taraklı) Dil",
+    "sebepler": [
+      "Uykuda diş sıkma veya gıcırdatma (bruksizm)",
+      "Stres ve çene kaslarında gerginlik",
+      "Dilin normalden hafif şiş (ödemli) olması",
+      "Sıvı eksikliği veya uyku apnesi"
+    ],
+    "belirtiler": [
+      "Bruksizm (diş sıkma) ve çene eklemi baskısı belirtisi olabilir",
+      "Hipotiroidi veya vitamin eksikliğine bağlı dil ödemi belirtisi olabilir"
+    ]
+  },
+  "sis_buyumus": {
+    "baslik": "Şiş ve Normalden Büyük (Makroglossi) Dil",
+    "sebepler": [
+      "Gıda, ilaç veya böcek sokmasına bağlı alerjik reaksiyon",
+      "Ağız içi travma veya sıcak yanığı",
+      "Dehidratasyon veya aşırı tuz tüketimi"
+    ],
+    "belirtiler": [
+      "Alerjik ödem / anjiyoödem belirtisi olabilir (nefes darlığı eşlik ediyorsa acil müdahale gerektirir)",
+      "Hipotiroidi (tiroid yavaşlığı) belirtisi olabilir",
+      "B12 eksikliği veya enfeksiyon belirtisi olabilir"
+    ]
+  },
+  "aftli_yarali": {
+    "baslik": "Beyaz-Sarı Ortası Çökük Yaralı (Aftlı) Dil",
+    "sebepler": [
+      "Dili ısırma, sert yiyecekler veya diş teli/protez sürtünmesi",
+      "Yoğun stres ve bağışıklık düşüşü",
+      "B12, demir, folik asit veya çinko eksikliği",
+      "Asitli, baharatlı gıdalar veya SLS içeren diş macunları"
+    ],
+    "belirtiler": [
+      "Tekrarlayan aftöz stomatit (ağız içi aft) olabilir",
+      "Viral enfeksiyon (uçuk vb.) veya Behçet/çölyak gibi sistemik hassasiyetlerin belirtisi olabilir (2 haftadan uzun süren yaralar mutlaka doktora gösterilmelidir)"
+    ]
+  },
+  "kabarcikli_sivilceli": {
+    "baslik": "Kırmızı/Beyaz Küçük Kabarcıklı (Şiş Papillalı) Dil",
+    "sebepler": [
+      "Çok sıcak içecek veya yiyecek yanığı",
+      "Dili yanlışlıkla ısırma veya keskin kenarlı yiyecekler",
+      "Baharatlı ve asitli gıdalara bağlı geçici tahriş",
+      "Stres ve uykusuzluk"
+    ],
+    "belirtiler": [
+      "Geçici lingual papillit (halk arasında 'yalancı kabarcık' olarak bilinen zararsız papilla şişmesi) olabilir",
+      "Hafif lokal tahriş veya alerjik temas reaksiyonu belirtisi olabilir"
+    ]
+  },
+  "belirsiz_dusuk_kaliteli_goruntu": {
+    "baslik": "Net Olmayan veya Düşük Kaliteli Görüntü",
+    "sebepler": [
+      "Fotoğrafın bulanık, karanlık veya yetersiz açıda olması",
+      "Dilin tam olarak net görünmemesi",
+      "Yiyecek/içecek boyası kalıntısı"
+    ],
+    "belirtiler": [
+      "Sağlıklı bir analiz için lütfen daha net, iyi aydınlatılmış ve doğrudan dili gösteren bir fotoğraf yükleyin veya çekin."
     ]
   }
 }
